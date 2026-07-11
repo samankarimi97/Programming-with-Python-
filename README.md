@@ -48,7 +48,7 @@ Programming-with-Python-/
 |-- python.ipynb       # Original implementation, checks, workflow, and plots
 |-- requirements.txt   # Python dependencies
 |-- README.md
-`-- data/              # Required assignment datasets; not currently included
+`-- data/              # Original assignment datasets
     |-- train.csv
     |-- ideal.csv
     `-- test.csv
@@ -86,11 +86,11 @@ The notebook writes local SQLite files while running.
 
 ## Dataset Status
 
-The required CSV files are not included in the repository. They must not be replaced with invented data. Keep this repository private until the original files are supplied or an allowed sample dataset is added with clear provenance and usage permission.
+The three required assignment files are included under `data/` with their expected schemas. The notebook was verified against these files and completed without execution errors. Keep the repository private until permission to publish the assignment and datasets is confirmed.
 
 ## Limitations
 
-- The complete workflow cannot run without `train.csv`, `ideal.csv`, and `test.csv`.
+- Results depend on the included assignment datasets and their expected column structure.
 - The implementation is retained in one notebook cell because it reflects the original academic submission.
 - The included checks are basic and do not provide comprehensive coverage.
 - The notebook does not provide a command-line interface or reusable Python package.
