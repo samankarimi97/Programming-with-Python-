@@ -68,13 +68,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-3. Create a `data` folder in the repository root and add the original assignment files:
-
-```text
-data/train.csv
-data/ideal.csv
-data/test.csv
-```
+3. The required datasets are already included under the `data/` directory.
 
 4. Start Jupyter Notebook and run `python.ipynb`.
 
