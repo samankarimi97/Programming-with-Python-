@@ -1,91 +1,30 @@
-# Ideal Function Selection and Test Data Mapping
+# Matching test points to curves with least squares
 
-An academic Python project that selects ideal mathematical functions for a set of training data, maps test points to the selected functions, stores results in SQLite, and visualizes the data with Bokeh.
+I wrote this [Jupyter notebook](python.ipynb) for the *Programming with Python* module at IU International University of Applied Sciences. The assignment has two parts: choose the best curve for each of four training series, then decide which new points are close enough to belong to one of those curves.
 
-This project was completed for the **Programming with Python** module at **IU International University of Applied Sciences**. The repository preserves the original assignment logic and notebook-based implementation.
+With the [included data](data/), the four series match **y48, y31, y30 and y40**, in that order. Of the 100 test points, **47 match a curve** and 53 fall outside the matching rule. This is a count of accepted points, not a measure of prediction accuracy.
 
-## Problem
+## How a point gets a match
 
-The program works with three datasets:
+For each of the four y-columns in `train.csv`, the notebook compares 50 candidate curves from `ideal.csv` over 400 rows. It picks the curve with the smallest sum of squared errors and records the largest absolute error for that fit.
 
-- Training data containing an `x` column and multiple training-function columns
-- Ideal-function data containing the same `x` values and candidate functions
-- Test data containing `x` and `y` values to evaluate
+The second step uses that maximum error, rather than the sum. At the same x-coordinate, a test point qualifies if its distance from the curve along the y-axis is at most `√2 × maximum training error`. If several curves qualify, the closest one wins.
 
-For each training function, the notebook selects the closest ideal function using the least-squares criterion. A test point is assigned to a selected ideal function only when its deviation is within the assignment threshold based on the maximum training deviation and `sqrt(2)`.
+For example, the first point in `test.csv` has an x-coordinate of −5. Its distance from y40 is about 0.252, inside that curve’s tolerance of 0.706. The notebook keeps unmatched points in the output too, with no function assigned and an infinite deviation.
 
-## Approach
+## Run the notebook
 
-1. Load the training, ideal-function, and test datasets with pandas.
-2. Store source data in a local SQLite database.
-3. Select the best-fitting ideal functions by minimizing squared error.
-4. Map eligible test points to the selected functions.
-5. Store the mapped results in SQLite.
-6. Visualize training data, test data, and selected functions with Bokeh.
-
-## Main Classes
-
-- `DatabaseManager` stores and retrieves pandas DataFrames using SQLite and SQLAlchemy.
-- `FunctionSelector` applies the least-squares comparison and records maximum training deviations.
-- `TestDataMapper` maps test points using the assignment's deviation rule.
-- `DataVisualizer` creates Bokeh plots for the source data and selected functions.
-- `TestFunctions` and `TestMappingCriteria` contain the original basic unit checks.
-
-## Technologies
-
-- Python
-- pandas
-- NumPy
-- SQLAlchemy and SQLite
-- Bokeh
-- Jupyter Notebook
-- `unittest`
-
-## Project Structure
-
-```text
-Programming-with-Python-/
-|-- python.ipynb       # Original implementation, checks, workflow, and plots
-|-- requirements.txt   # Python dependencies
-|-- README.md
-`-- data/              # Original assignment datasets
-    |-- train.csv
-    |-- ideal.csv
-    `-- test.csv
-```
-
-## Run Instructions
-
-1. Create and activate a virtual environment.
-
-```bash
-python -m venv .venv
-```
-
-2. Install the dependencies.
+From the repository root, with a Python virtual environment active:
 
 ```bash
 python -m pip install -r requirements.txt
+jupyter notebook python.ipynb
 ```
 
-3. The required datasets are already included under the `data/` directory.
+Run the single cell from top to bottom. It runs the unit checks, prints the selected functions and displays the mapping table and Bokeh plots. The notebook expects the original CSV column names and matching x-values in the same row order for the training and candidate data.
 
-4. Start Jupyter Notebook and run `python.ipynb`.
+The main workflow writes to `data.db` using pandas and SQLAlchemy. Look in the SQLite table `mapped_test_data` for the results. The database test uses `test.db`. Rerunning the notebook replaces tables with the same names.
 
-```bash
-jupyter notebook
-```
+## Coursework and data
 
-The notebook writes local SQLite files while running.
-
-## Dataset Status
-
-The three required assignment files are included under `data/` with their expected schemas. The notebook was verified against these files and completed without execution errors. Keep the repository private until permission to publish the assignment and datasets is confirmed.
-
-## Limitations
-
-- Results depend on the included assignment datasets and their expected column structure.
-- The implementation is retained in one notebook cell because it reflects the original academic submission.
-- The included checks are basic and do not provide comprehensive coverage.
-- The notebook does not provide a command-line interface or reusable Python package.
-- Publication also requires confirmation that the assignment and datasets may be shared publicly.
+Permission to publish the assignment and datasets still needs to be confirmed. Until then, the repository should remain private and the files should not be redistributed.
